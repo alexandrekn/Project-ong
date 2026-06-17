@@ -1,5 +1,6 @@
 import { ExternalLink, HeartHandshake, MapPin, PawPrint } from "lucide-react";
 import { useEffect, useState } from "react";
+import ImagePlaceholder from "../components/ImagePlaceholder";
 import AppLayout from "../components/AppLayout";
 import { api } from "../services/api";
 
@@ -27,7 +28,11 @@ export default function Ongs() {
       </div>
 
       <section className="ong-profile-card" style={{ borderColor: selected.theme_color }}>
-        <img src={selected.image_url} alt={selected.name} />
+        {selected.image_url ? (
+          <img src={selected.image_url} alt={selected.name} className="ong-logo-img" />
+        ) : (
+          <ImagePlaceholder type="ong" label="Logo da ONG em breve" />
+        )}
         <div>
           <h2>{selected.name}</h2>
           <p><MapPin size={14} /> {selected.city}, {selected.state}</p>

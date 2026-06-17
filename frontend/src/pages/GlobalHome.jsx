@@ -1,6 +1,7 @@
 import { ArrowRight, BadgeCheck, CalendarHeart, HandHeart, HeartHandshake, PawPrint, Sparkles, Stethoscope, Store, UsersRound } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import ImagePlaceholder from "../components/ImagePlaceholder";
 import PublicLayout from "../components/PublicLayout";
 import { api } from "../services/api";
 
@@ -42,7 +43,15 @@ export default function GlobalHome() {
         </div>
 
         <div className="campaign-photo-panel">
-          <img className="main-campaign-photo" src={mainCampaign?.image_url || "/assets/pets/thor.jpg"} alt="Campanha de adoção" />
+          {mainCampaign?.image_url ? (
+            <img className="main-campaign-photo" src={mainCampaign.image_url} alt="Campanha de adoção" />
+          ) : (
+            <ImagePlaceholder
+              type="campaign"
+              label="Imagem da campanha em breve"
+              className="main-campaign-photo"
+            />
+          )}
           <div className="campaign-floating-card">
             <PawPrint size={26} />
             <span>
@@ -51,7 +60,13 @@ export default function GlobalHome() {
             </span>
           </div>
           <div className="campaign-photo-grid">
-            {pets.slice(0, 3).map((pet) => <img key={pet.id} src={pet.image_url} alt={pet.name} />)}
+            {pets.slice(0, 3).map((pet) =>
+              pet.image_url ? (
+                <img key={pet.id} src={pet.image_url} alt={pet.name} />
+              ) : (
+                <ImagePlaceholder key={pet.id} type="pet" label={pet.name} />
+              )
+            )}
           </div>
         </div>
       </section>
@@ -86,7 +101,11 @@ export default function GlobalHome() {
         <div className="global-ong-grid">
           {ongs.map((ong) => (
             <article className="global-ong-card" key={ong.id}>
-              <img src={ong.image_url} alt={ong.name} />
+              {ong.image_url ? (
+                <img src={ong.image_url} alt={ong.name} className="ong-logo-img" />
+              ) : (
+                <ImagePlaceholder type="ong" label="Logo da ONG em breve" />
+              )}
               <div>
                 <h3>{ong.name}</h3>
                 <p>{ong.description}</p>

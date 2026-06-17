@@ -1412,3 +1412,212 @@ img { max-width: 100%; display: block; }
 .avatar-link {
   text-decoration: none;
 }
+.image-placeholder {
+  width: 100%;
+  min-height: 220px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fefef2 0%, #f2d965 100%);
+  color: #1f4f91;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px;
+  border: 1px solid rgba(31, 79, 145, 0.12);
+}
+
+.image-placeholder-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: #f2d965;
+  color: #263241;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.image-placeholder span {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1f4f91;
+}
+
+.pet-image-wrap .image-placeholder {
+  min-height: 210px;
+  height: 210px;
+  border-radius: 18px 18px 0 0;
+}
+
+.public-campaign-detail .image-placeholder {
+  height: 260px;
+  min-height: 260px;
+}
+
+.campaign-photo-panel .image-placeholder {
+  min-height: 520px;
+}
+
+.ong-logo-img {
+  object-fit: contain !important;
+  background: #fff;
+  padding: 18px;
+}
+
+.ong-profile-card .ong-logo-img,
+.public-ong-detail .ong-logo-img,
+.global-ong-card .ong-logo-img {
+  object-fit: contain !important;
+  background: #fff;
+}
+/* Ajuste visual dos cards de pets */
+.pet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
+  gap: 24px;
+  align-items: start;
+  justify-content: start;
+}
+
+.pet-list-card {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #dedbd7;
+  box-shadow: 0 16px 34px rgba(33, 43, 64, 0.12);
+  border: 1px solid rgba(31, 79, 145, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pet-list-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(33, 43, 64, 0.16);
+}
+
+.pet-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fefef2 0%, #f2d965 100%);
+}
+
+.pet-image-wrap img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.pet-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.16),
+    rgba(0, 0, 0, 0.02) 45%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.pet-card-info {
+  padding: 18px 18px 20px;
+}
+
+.pet-title-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pet-title-line h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: #263241;
+}
+
+.pet-title-line p {
+  margin: 5px 0 0;
+  color: #27345c;
+  font-size: 15px;
+}
+
+.gender-pill {
+  background: rgba(255, 255, 255, 0.45);
+  color: #1f4f91;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.pet-meta {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  color: #27345c;
+  font-size: 14px;
+}
+
+.pet-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.badge {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+  background: #f2d965;
+  color: #263241;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+.badge.urgent {
+  background: #ff8fab;
+  color: #5a1730;
+}
+
+.heart-button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1f4f91;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 768px) {
+  .pet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-list-card {
+    max-width: 100%;
+  }
+
+  .pet-image-wrap {
+    height: 220px;
+  }
+}

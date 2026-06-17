@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarHeart, HandHeart, Megaphone, Stethoscope, Store } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import ImagePlaceholder from "../components/ImagePlaceholder";  
 import PublicLayout from "../components/PublicLayout";
 import { api } from "../services/api";
 
@@ -32,7 +33,11 @@ export default function PublicCampaigns() {
           const Icon = info.icon;
           return (
             <article className="public-campaign-detail" key={campaign.id}>
-              <img src={campaign.image_url || "/assets/pets/thor.jpg"} alt={campaign.title} />
+              {campaign.image_url ? (
+                <img src={campaign.image_url} alt={campaign.title} />
+              ) : (
+                <ImagePlaceholder type="campaign" label="Imagem da campanha em breve" />
+              )}
               <div>
                 <span><Icon size={16} /> {info.label}</span>
                 <h2>{campaign.title}</h2>

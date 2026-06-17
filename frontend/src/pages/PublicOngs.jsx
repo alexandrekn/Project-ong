@@ -1,6 +1,7 @@
 import { ExternalLink, HeartHandshake, MapPin, PawPrint } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import ImagePlaceholder from "../components/ImagePlaceholder";
 import PublicLayout from "../components/PublicLayout";
 import { api } from "../services/api";
 
@@ -22,7 +23,11 @@ export default function PublicOngs() {
       <section className="public-list-section">
         {ongs.map((ong) => (
           <article className="public-ong-detail" id={ong.slug} key={ong.id} style={{ borderColor: ong.theme_color }}>
-            <img src={ong.image_url} alt={ong.name} />
+            {ong.image_url ? (
+              <img src={ong.image_url} alt={ong.name} className="ong-logo-img" />
+            ) : (
+              <ImagePlaceholder type="ong" label="Logo da ONG em breve" />
+            )}
             <div>
               <small><MapPin size={14} /> {ong.city}, {ong.state}</small>
               <h2>{ong.name}</h2>
