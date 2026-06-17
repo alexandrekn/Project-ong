@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: petconecta-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: petconecta
+    ports:
+      - "5432:5432"
+    volumes:
+      - petconecta_pgdata:/var/lib/postgresql/data
+
+  datadog-agent:
+    image: gcr.io/datadoghq/agent:latest
+    container_name: petconecta-datadog-agent
+    profiles:
+      - observability
+    restart: unless-stopped
+    environment:
+      DD_OTLP_CONFIG_LOGS_ENABLED: "true"
+      DD_API_KEY: ${DD_API_KEY:-}
+      DD_SITE: ${DD_SITE:-datadoghq.com}
+      DD_ENV: ${DD_ENV:-development}
+      DD_SERVICE: ${DD_SERVICE:-petconecta-api}
+      DD_APM_ENABLED: "true"
+      DD_LOGS_ENABLED: "true"
+      DD_PROCESS_AGENT_ENABLED: "true"
+      DD_OTLP_CONFIG_RECEIVER_PROTOCOLS_HTTP_ENDPOINT: "0.0.0.0:4318"
+      DD_OTLP_CONFIG_RECEIVER_PROTOCOLS_GRPC_ENDPOINT: "0.0.0.0:4317"
+    ports:
+      - "4318:4318"
+      - "4317:4317"
+      - "8126:8126"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+volumes:
+  petconecta_pgdata:

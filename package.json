@@ -1,0 +1,17 @@
+{
+  "name": "petconecta-mvp",
+  "version": "1.2.0",
+  "private": true,
+  "description": "PetConecta - React + Node Express + PostgreSQL local + OpenTelemetry",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "db:setup": "npm run db:setup --prefix backend",
+    "dev:safe": "npm run db:setup && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
