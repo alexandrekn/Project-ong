@@ -34,10 +34,10 @@ export default function PublicCampaigns() {
           return (
             <article className="public-campaign-detail" key={campaign.id}>
               {campaign.image_url ? (
-                <img src={campaign.image_url} alt={campaign.title} />
-              ) : (
-                <ImagePlaceholder type="campaign" label="Imagem da campanha em breve" />
-              )}
+                  <img src={campaign.image_url} alt={campaign.title} />
+                ) : (
+                  <ImagePlaceholder type="campaign" label="Imagem da campanha em breve" />
+                )}
               <div>
                 <span><Icon size={16} /> {info.label}</span>
                 <h2>{campaign.title}</h2>

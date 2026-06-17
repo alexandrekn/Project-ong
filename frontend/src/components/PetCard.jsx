@@ -1,5 +1,5 @@
 import { Heart, MapPin, Cake } from "lucide-react";
-import "./PetCard.css";
+import "../styles/global.css";
 
 const DEFAULT_PET_IMAGE = "/images/pet-placeholder.png";
 
